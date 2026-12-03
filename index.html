@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>웹 앱 모음 · GitHub Pages</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5b6878;
+      --accent: #1d6fe8;
+      --accent-soft: #eaf2fe;
+      --border: #dde4ee;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    header {
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(24, 34, 48, 0.06);
+      border-color: #c2d1e6;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .file-name {
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f0f4f9;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: #155bc4;
+    }
+
+    .btn.active-preview {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .viewer-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fafbfd;
+      flex-wrap: wrap;
+    }
+
+    .viewer-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 78vh;
+      min-height: 520px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
+    .viewer-empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>웹 페이지 모음</h1>
+      <p>아래 항목을 선택해 현재 화면에서 미리 보거나 새 탭에서 전체 화면으로 열 수 있습니다.</p>
+    </header>
+
+    <section class="cards" aria-label="연결된 HTML 페이지 목록">
+      <article class="card">
+        <div>
+          <span class="badge">jQuery Mobile</span>
+          <h2>경복궁 문화유산 탐방 앱</h2>
+          <p>궁궐 소개, 영상, 테마 음악, 갤러리 팝업으로 구성된 모바일 탐방 페이지입니다.</p>
+          <div class="file-name">경복궁.html</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-preview="경복궁.html" data-title="경복궁 문화유산 탐방 앱">화면에서 보기</button>
+          <a class="btn" href="./경복궁앱/경복궁.html" target="_blank" rel="noopener">새 탭 열기</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Maps &amp; GPS</span>
+          <h2>서울 길찾기 · Google Maps</h2>
+          <p>출발지·도착지 검색, 이동 수단 선택, GPS 현위치 및 경로 안내 화면입니다.</p>
+          <div class="file-name">Seoul_GoogleMaps_GPS_Navigation.html</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-preview="Seoul_GoogleMaps_GPS_Navigation.html" data-title="서울 길찾기 · Google Maps">화면에서 보기</button>
+          <a class="btn" href="./Seoul_GoogleMaps_GPS_Navigation.html/Seoul_GoogleMaps_GPS_Navigation.html" target="_blank" rel="noopener">새 탭 열기</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Weather</span>
+          <h2>지역별 날씨</h2>
+          <p>모의 데이터와 Open-Meteo API, 24시간 기온 그래프, 즐겨찾기 기능을 제공합니다.</p>
+          <div class="file-name">weather-app-integrated.html</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-preview="weather-app-integrated.html" data-title="지역별 날씨">화면에서 보기</button>
+          <a class="btn" href="./weather_step06/weather-app-integrated.html" target="_blank" rel="noopener">새 탭 열기</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="viewer-panel" aria-label="선택한 페이지 미리보기">
+      <div class="viewer-bar">
+        <span class="viewer-title" id="viewerTitle">미리보기 대기 중</span>
+        <div class="viewer-controls">
+          <a class="btn" id="openCurrentTab" href="#" target="_blank" rel="noopener" style="display:none;">현재 페이지 새 탭으로 열기</a>
+          <button type="button" class="btn" id="closePreview" style="display:none;">닫기</button>
+        </div>
+      </div>
+      <div class="viewer-empty" id="viewerEmpty">
+        위 카드에서 <strong>화면에서 보기</strong>를 누르면 이곳에 표시됩니다. (jQuery Mobile 화면 전환이나 지도 UI는 <strong>새 탭 열기</strong>가 더 쾌적할 수 있습니다.)
+      </div>
+      <iframe class="viewer-frame" id="viewerFrame" title="선택한 HTML 페이지 미리보기" style="display:none;"></iframe>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('viewerFrame');
+      const empty = document.getElementById('viewerEmpty');
+      const titleEl = document.getElementById('viewerTitle');
+      const openLink = document.getElementById('openCurrentTab');
+      const closeBtn = document.getElementById('closePreview');
+      const previewBtns = Array.from(document.querySelectorAll('[data-preview]'));
+
+      function openPreview(file, title, activeBtn) {
+        frame.src = file;
+        frame.style.display = 'block';
+        empty.style.display = 'none';
+        titleEl.textContent = title + ' (' + file + ')';
+        openLink.href = file;
+        openLink.style.display = 'inline-flex';
+        closeBtn.style.display = 'inline-flex';
+
+        previewBtns.forEach((btn) => btn.classList.remove('active-preview'));
+        if (activeBtn) activeBtn.classList.add('active-preview');
+      }
+
+      function closePreview() {
+        frame.removeAttribute('src');
+        frame.style.display = 'none';
+        empty.style.display = 'block';
+        titleEl.textContent = '미리보기 대기 중';
+        openLink.style.display = 'none';
+        closeBtn.style.display = 'none';
+        previewBtns.forEach((btn) => btn.classList.remove('active-preview'));
+      }
+
+      previewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openPreview(btn.dataset.preview, btn.dataset.title, btn);
+        });
+      });
+
+      closeBtn.addEventListener('click', closePreview);
+    })();
+  </script>
+</body>
+</html>
